@@ -1,12 +1,12 @@
 databases:
   app:
+    preview_branch: pr-${{ PR_NUMBER }}
     source:
       provider: neon
       neon:
         project_id: ${{ NEON_PROJECT_ID }}
         api_key: ${{ NEON_API_KEY }}
         parent_branch: production
-        preview_branch: pr-${{ PR_NUMBER }}
     migration:
       local_dir: src/main/resources/db/migration/prod
       work_dir: /flyway/sql
